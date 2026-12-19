@@ -3,11 +3,24 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 
 const page = readFileSync("index.html", "utf8");
+test("gallery announces results and each preview has a full-size asset", () => {
+  assert.match(page, /id="results" role="status"/);
+  const thumbs = [...page.matchAll(/src="(assets\/album\/thumb-[^"]+)"/g)];
+  assert.equal(thumbs.length, 10);
+  for (const [, thumb] of thumbs) {
+    assert.ok(existsSync(thumb.replace("/thumb-", "/")), thumb);
+  }
+});
+test("footer has a named route home and class contact details", () => {
+  const footer = page.split("<footer")[1];
+  assert.match(footer, /Kembali ke atas/);
+  assert.match(footer, /href="mailto:/);
+  assert.match(footer, /href="tel:/);
+});
 test("local links, images and navigation resolve", () => {
   for (const [, url] of page.matchAll(/(?:href|src)="([^"]*)"/g)) {
     assert.ok(url, "Empty URL");
-    if (url.startsWith("#"))
-      assert.ok(url.length > 1 && page.includes(`id="${url.slice(1)}"`), url);
+    if (url.startsWith("#")) assert.ok(url.length > 1 && page.includes(`id="${url.slice(1)}"`), url);
     else if (!url.includes(":")) assert.ok(existsSync(decodeURI(url)), url);
   }
 });

@@ -21,7 +21,10 @@
           <img src="assets/album/galaxy.png" width="42" height="42" alt="" />Classico
         </a>
         <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi">
-          <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 6h20M2 12h20M2 18h20" />
+            <path d="M4 4l16 16M20 4L4 20" />
+          </svg>
         </button>
         <nav id="nav" aria-label="Utama">
           <a href="#hero" aria-current="location">Beranda</a>
@@ -42,12 +45,12 @@
       <section class="cover">
         <div class="wrap spread">
           <div class="intro">
-            <p class="label">Buku Tahunan Digital</p>
+            <p class="label">Buku Tahunan · 2021–2024</p>
             <h1>
               Classico<svg viewBox="0 0 410 28" aria-hidden="true">
                 <path
                   d="M4 21Q140 -4 402 10Q245 8 120 24"
-                  stroke="#fbb344"
+                  stroke="var(--gold)"
                   stroke-width="7"
                   fill="none"
                   stroke-linecap="round"
@@ -56,7 +59,7 @@
             </h1>
             <h2>XII MIPA 2 · SMAN 1 Srengat</h2>
             <p>
-              Tiga tahun, satu kelas, dan sejuta cerita.<br />Tempat kita pulang ke masa putih abu-abu.
+              Dari bukber pertama sampai foto bareng di lapangan, ini cerita tiga tahun kita di Srengat.
             </p>
             <div class="actions">
               <a class="primary" href="#photos"
@@ -65,7 +68,7 @@
                   <circle cx="8" cy="9" r="1.5" />
                   <path d="m3 17 5-4 3 3 5-6 6 7" /></svg
                 >Buka Galeri</a
-              ><a href="#testimonials">Teman Kelas <span>↗</span></a>
+              ><a href="#testimonials">Teman Kelas <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div class="stack">
@@ -97,7 +100,10 @@
       </section>
       <section id="photos" class="wrap block">
         <div class="gallery-head">
-          <h2>Galeri Kenangan</h2>
+          <div>
+            <p class="label" id="results" role="status">Album kelas · 10 foto</p>
+            <h2>Galeri Kenangan</h2>
+          </div>
           <div class="filters" role="group" aria-label="Filter kelas">
             <button data-filter="all" aria-pressed="true">Semua</button>
             <button data-filter="X" aria-pressed="false">Kelas X</button>
@@ -209,7 +215,7 @@
         </div>
         <dialog aria-labelledby="caption">
           <button id="close" aria-label="Tutup foto">×</button>
-          <img id="full" alt="" />
+          <img id="full" alt="" width="1184" height="888" />
           <div class="controls">
             <button id="prev" aria-label="Foto sebelumnya">←</button>
             <div aria-live="polite"><strong id="caption"></strong><small id="position"></small></div>
@@ -220,6 +226,7 @@
       </section>
       <section id="testimonials">
         <div class="wrap block">
+          <p class="label">Pesan &amp; kesan</p>
           <h2>Teman Kelas</h2>
           <div class="friends">
             <article>
@@ -285,23 +292,27 @@
         </div>
       </section>
       <section id="about" class="wrap block">
-        <p class="label">Tentang Classico</p>
-        <h2>Class of Science Two</h2>
-        <p>
-          Kami XII MIPA 2, angkatan 2024 SMAN 1 Srengat. Dari vaksinasi bareng di kelas X sampai praktik
-          nikah di kelas XII, ini cerita kami selama tiga tahun di Srengat.
-        </p>
-        <details>
-          <summary>Catatan kelas kami</summary>
-          <p lang="en">
-            We are &quot;Classico,&quot; a spirited class, MIPA Two, where great minds gather. At SMAN 1
-            Srengat, we chase dreams, With formulas and theories, we carve history. We learn, we grow,
-            together in harmony, Seeking knowledge, uncovering answers to mysteries. We are the new
-            generation that will lead, Using our knowledge for boundless good. &quot;Classico&quot; is
-            not just a name, but our identity, We are young scientists, bold and smart. We are MIPA Two,
-            we are the future, Together, we will create a better world.
-          </p>
-        </details>
+        <div class="story">
+          <div>
+            <p class="label">Tentang Classico</p>
+            <h2>Class of Science Two</h2>
+            <p>
+              Kami XII MIPA 2, angkatan 2024 SMAN 1 Srengat. Dari vaksinasi bareng di kelas X sampai
+              praktik nikah di kelas XII, ini cerita kami selama tiga tahun di Srengat.
+            </p>
+          </div>
+          <details>
+            <summary>Catatan kelas kami</summary>
+            <p lang="en">
+              We are &quot;Classico,&quot; a spirited class, MIPA Two, where great minds gather. At SMAN
+              1 Srengat, we chase dreams, With formulas and theories, we carve history. We learn, we
+              grow, together in harmony, Seeking knowledge, uncovering answers to mysteries. We are the
+              new generation that will lead, Using our knowledge for boundless good. &quot;Classico&quot;
+              is not just a name, but our identity, We are young scientists, bold and smart. We are MIPA
+              Two, we are the future, Together, we will create a better world.
+            </p>
+          </details>
+        </div>
         <h3 id="team">Wali kelas &amp; pengurus</h3>
         <div class="team">
           <div>
@@ -333,15 +344,29 @@
     </main>
     <footer id="contact">
       <div class="wrap">
-        <a class="brand" href="#hero">Classico ↑</a>
-        <a href="https://maps.google.com/?q=SMAN+1+Srengat+Blitar"
-          >Jl. Raya Bagelenan, Srengat, Blitar ↗</a
-        >
-        <a href="tel:+628563553331">+62 856 3553 331</a>
-        <a href="mailto:mipa2smangat@gmail.com">mipa2smangat@gmail.com</a>
-        <span id="clients"
-          >Dibuat oleh <a href="https://discord.gg/Tmvhh6hcwp">Rihin &amp; Alip</a></span
-        >
+        <div class="signature">
+          <a class="brand" href="#hero"
+            ><img src="assets/album/galaxy.png" alt="" width="48" height="48" />Classico</a
+          >
+          <p>XII MIPA 2 · Angkatan 2024</p>
+        </div>
+        <div>
+          <strong>SMAN 1 Srengat</strong>
+          <a href="https://maps.google.com/?q=SMAN+1+Srengat+Blitar"
+            >Jl. Raya Bagelenan, Srengat, Blitar ↗</a
+          >
+        </div>
+        <div>
+          <strong>Kontak kelas</strong>
+          <a href="mailto:mipa2smangat@gmail.com">mipa2smangat@gmail.com</a>
+          <a href="tel:+628563553331">+62 856 3553 331</a>
+        </div>
+        <div class="credits">
+          <span id="clients"
+            >Dibuat oleh <a href="https://discord.gg/Tmvhh6hcwp">Rihin &amp; Alip</a></span
+          >
+          <a href="#hero">Kembali ke atas ↑</a>
+        </div>
       </div>
     </footer>
   </body>
