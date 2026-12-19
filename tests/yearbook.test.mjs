@@ -15,7 +15,20 @@ test("footer has a named route home and class contact details", () => {
   const footer = page.split("<footer")[1];
   assert.match(footer, /Kembali ke atas/);
   assert.match(footer, /href="mailto:/);
-  assert.match(footer, /href="tel:/);
+  assert.match(footer, /instagram\.com\/classiccoo_\//);
+  assert.doesNotMatch(page, /href="tel:|discord\.gg/);
+});
+test("preserves grade assignments, portraits and public profile links", () => {
+  const grades = [...page.matchAll(/data-grade="(XII|XI|X)"/g)].map((m) => m[1]);
+  assert.deepEqual(
+    ["X", "XI", "XII"].map((g) => grades.filter((x) => x === g).length),
+    [3, 4, 3],
+  );
+  assert.match(page, /data-grade="XI"\s+href="assets\/img\/photos\/2023%204\.png"/);
+  assert.equal(page.match(/<article>/g)?.length, 6);
+  assert.equal(page.match(/href="https:\/\/www\.facebook\.com\//g)?.length, 4);
+  assert.equal(page.match(/href="https:\/\/instagram\.com\//g)?.length, 4);
+  assert.doesNotMatch(page, /<article>[\s\S]*?<small>[^<]*(nyontek|bjir|Beban Kelas)/i);
 });
 test("local links, images and navigation resolve", () => {
   for (const [, url] of page.matchAll(/(?:href|src)="([^"]*)"/g)) {

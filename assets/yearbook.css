@@ -479,7 +479,9 @@ article {
 article h3 {
   font-size: 1.125rem;
   line-height: 1.4;
-  padding-top: 4px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
 }
 article img,
 .team img {
