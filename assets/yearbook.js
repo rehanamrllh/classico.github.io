@@ -3,6 +3,7 @@ const nav = document.querySelector("#nav");
 const links = [...nav.querySelectorAll("a")];
 const sections = links.map((link) => document.querySelector(link.hash));
 const mobile = matchMedia("(max-width: 820px)");
+menu.hidden = false;
 mobile.addEventListener("change", () => {
   menu.ariaExpanded = "false";
 });
@@ -44,6 +45,7 @@ markSection();
 const filters = document.querySelectorAll("[data-filter]");
 const photos = [...document.querySelectorAll(".photo")];
 const dialog = document.querySelector("dialog");
+document.querySelector(".filters").hidden = false;
 let visible = photos;
 let index = 0;
 
@@ -74,7 +76,7 @@ function showPhoto(offset) {
 }
 for (const photo of photos) {
   photo.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     index = visible.indexOf(photo);
     showPhoto(0);

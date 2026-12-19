@@ -9,18 +9,48 @@
       content="Buku tahunan digital XII MIPA 2 SMAN 1 Srengat, angkatan 2024. Buka album dan baca cerita teman sekelas."
     />
     <meta name="theme-color" content="#064a71" />
+    <link rel="canonical" href="https://rehanamrllh.github.io/classico.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Classico" />
+    <meta property="og:title" content="Classico — XII MIPA 2 · SMAN 1 Srengat" />
+    <meta
+      property="og:description"
+      content="Buka album dan baca cerita XII MIPA 2 SMAN 1 Srengat, angkatan 2024."
+    />
+    <meta property="og:url" content="https://rehanamrllh.github.io/classico.github.io/" />
+    <meta
+      property="og:image"
+      content="https://rehanamrllh.github.io/classico.github.io/assets/album/classico-share.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Foto bersama XII MIPA 2 di lapangan SMAN 1 Srengat" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://rehanamrllh.github.io/classico.github.io/assets/album/classico-share.jpg"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/dm-serif-display400.woff2"
+      crossorigin
+    />
+    <link rel="apple-touch-icon" href="assets/album/galaxy.png" />
     <link rel="icon" href="assets/album/galaxy.png" />
     <link rel="stylesheet" href="assets/yearbook.css" />
     <script defer src="assets/yearbook.js"></script>
   </head>
   <body id="hero">
-    <a class="skip" href="#photos">Langsung ke galeri</a>
+    <a class="skip" href="#main">Langsung ke konten</a>
     <header>
       <div class="wrap bar">
         <a class="brand" href="#hero">
           <img src="assets/album/galaxy.png" width="42" height="42" alt="" />Classico
         </a>
-        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi">
+        <button hidden id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 6h20M2 12h20M2 18h20" />
             <path d="M4 4l16 16M20 4L4 20" />
@@ -41,12 +71,12 @@
         >
       </div>
     </header>
-    <main>
-      <section class="cover">
+    <main id="main" tabindex="-1">
+      <section class="cover" aria-labelledby="title">
         <div class="wrap spread">
           <div class="intro">
             <p class="label">Buku Tahunan · 2021–2024</p>
-            <h1>
+            <h1 id="title">
               Classico<svg viewBox="0 0 410 28" aria-hidden="true">
                 <path
                   d="M4 21Q140 -4 402 10Q245 8 120 24"
@@ -57,7 +87,7 @@
                 />
               </svg>
             </h1>
-            <h2>XII MIPA 2 · SMAN 1 Srengat</h2>
+            <p class="cohort">XII MIPA 2 · SMAN 1 Srengat</p>
             <p>
               Dari bukber pertama sampai foto bareng di lapangan, ini cerita tiga tahun kita di Srengat.
             </p>
@@ -78,13 +108,19 @@
             <figure>
               <img
                 src="assets/album/2022-3.webp"
+                srcset="
+                  assets/album/cover-400.webp  400w,
+                  assets/album/cover-760.webp  760w,
+                  assets/album/2022-3.webp    1184w
+                "
+                sizes="(max-width: 820px) min(72vw, 434px), min(39vw, 506px)"
                 width="1184"
                 height="888"
                 alt="Foto bersama di lapangan sekolah dengan seragam olahraga biru"
                 fetchpriority="high"
               />
               <figcaption>
-                <span>Class of 2024</span
+                <span lang="en">Class of 2024</span
                 ><svg viewBox="0 0 40 36" aria-hidden="true">
                   <path d="M20 32C-17 10 10 -5 20 12C31 -5 52 8 20 32Z" />
                 </svg>
@@ -98,13 +134,13 @@
           </div>
         </div>
       </section>
-      <section id="photos" class="wrap block">
+      <section id="photos" class="wrap block" aria-labelledby="gallery-title">
         <div class="gallery-head">
           <div>
             <p class="label" id="results" role="status">Album kelas · 10 foto</p>
-            <h2>Galeri Kenangan</h2>
+            <h2 id="gallery-title">Galeri Kenangan</h2>
           </div>
-          <div class="filters" role="group" aria-label="Filter kelas">
+          <div hidden class="filters" role="group" aria-label="Filter kelas">
             <button data-filter="all" aria-pressed="true">Semua</button>
             <button data-filter="X" aria-pressed="false">Kelas X</button>
             <button data-filter="XI" aria-pressed="false">Kelas XI</button>
@@ -224,13 +260,13 @@
           <a id="original">Buka foto asli ↗</a>
         </dialog>
       </section>
-      <section id="testimonials">
+      <section id="testimonials" aria-labelledby="friends-title">
         <div class="wrap block">
           <p class="label">Pesan &amp; kesan</p>
-          <h2>Teman Kelas</h2>
+          <h2 id="friends-title">Teman Kelas</h2>
           <div class="friends">
             <article>
-              <img loading="lazy" src="assets/album/testimonial-1.webp" alt="" />
+              <img loading="lazy" src="assets/portraits/esa.webp" alt="" />
               <h3>Esa Bagus</h3>
               <blockquote>
                 “Saya Esa Bagus, saya sangat senang belajar di SMAN 1 Srengat. Di sini, saya mendapatkan
@@ -239,14 +275,14 @@
               </blockquote>
             </article>
             <article>
-              <img loading="lazy" src="assets/album/testimonial-2.webp" alt="" />
+              <img loading="lazy" src="assets/portraits/naura.webp" alt="" />
               <h3>Naura UGM</h3>
               <blockquote>
                 “Setelah belajar di SMAN 1 Srengat saya lolos ke UGM dan menjadi mahasiswa di sana.”
               </blockquote>
             </article>
             <article>
-              <img loading="lazy" src="assets/album/testimonial-3.webp" alt="" />
+              <img loading="lazy" src="assets/portraits/athalia.webp" alt="" />
               <h3>Athalia Jepon P.</h3>
               <blockquote>
                 “Saya Jepon, saya suka belajar di SMAN 1 Srengat. Saya sangat senang bisa belajar di sini
@@ -254,7 +290,7 @@
               </blockquote>
             </article>
             <article>
-              <img loading="lazy" src="assets/album/testimonial-4.webp" alt="" />
+              <img loading="lazy" src="assets/portraits/fabio.webp" alt="" />
               <h3>Fabio Nayandra</h3>
               <blockquote>
                 “Bergabung dengan Akademi Militer adalah impian saya sejak kecil. Di sini, saya belajar
@@ -264,7 +300,7 @@
               </blockquote>
             </article>
             <article>
-              <img loading="lazy" src="assets/album/testimonial-6.webp" alt="" />
+              <img loading="lazy" src="assets/portraits/kiki.webp" alt="" />
               <h3>Kiki Nariyatul R.</h3>
               <blockquote>
                 “Belajar di SMA 1 Srengat memberikan saya pengalaman dan ilmu yang luar biasa. Dengan
@@ -273,7 +309,7 @@
               </blockquote>
             </article>
             <article>
-              <img loading="lazy" src="assets/album/testimonial-5.webp" alt="" />
+              <img loading="lazy" src="assets/portraits/alya.webp" alt="" />
               <h3>Alya Jahron</h3>
               <blockquote>
                 “Belajar di SMAN 1 Srengat memberikan saya banyak pengalaman dan ilmu yang sangat
@@ -285,14 +321,14 @@
           </div>
         </div>
       </section>
-      <section id="about" class="wrap block">
+      <section id="about" class="wrap block" aria-labelledby="about-title">
         <div class="story">
           <div>
             <p class="label">Tentang Classico</p>
-            <h2>Class of Science Two</h2>
+            <h2 id="about-title" lang="en">Class of Science Two</h2>
             <p>
-              Kami XII MIPA 2 SMAN 1 Srengat, angkatan 2024. Classico adalah nama yang kami pakai
-              untuk kelas ini. Di sini kami menyimpan foto dan cerita dari kelas X sampai kelas XII.
+              Kami XII MIPA 2 SMAN 1 Srengat, angkatan 2024. Classico adalah nama yang kami pakai untuk
+              kelas ini. Di sini kami menyimpan foto dan cerita dari kelas X sampai kelas XII.
             </p>
           </div>
           <details>
@@ -310,28 +346,50 @@
         <h3 id="team">Wali kelas &amp; pengurus</h3>
         <div class="team">
           <div>
-            <img loading="lazy" src="assets/album/buismubacktransparant.webp" alt="" />
+            <img loading="lazy" src="assets/portraits/ismu.webp" alt="" />
             <strong>Ismu Hartanti, S.Pd.</strong><small>Wali kelas</small>
-            <a href="https://www.facebook.com/profile.php?id=100076664585197">Facebook</a> ·
-            <a href="https://instagram.com/ismuhartanti">Instagram</a>
+            <a
+              href="https://www.facebook.com/profile.php?id=100076664585197"
+              aria-label="Facebook Ismu Hartanti"
+              >Facebook</a
+            >
+            ·
+            <a href="https://instagram.com/ismuhartanti" aria-label="Instagram Ismu Hartanti"
+              >Instagram</a
+            >
           </div>
           <div>
-            <img loading="lazy" src="assets/album/fabio.webp" alt="" />
+            <img loading="lazy" src="assets/portraits/fabio.webp" alt="" />
             <strong>Fabio Nayandra S.</strong><small>Ketua kelas</small>
-            <a href="https://www.facebook.com/fabio.nayandra.9">Facebook</a> ·
-            <a href="https://instagram.com/fabionayandra">Instagram</a>
+            <a href="https://www.facebook.com/fabio.nayandra.9" aria-label="Facebook Fabio Nayandra"
+              >Facebook</a
+            >
+            ·
+            <a href="https://instagram.com/fabionayandra" aria-label="Instagram Fabio Nayandra"
+              >Instagram</a
+            >
           </div>
           <div>
-            <img loading="lazy" src="assets/album/kiki.webp" alt="" />
+            <img loading="lazy" src="assets/portraits/kiki.webp" alt="" />
             <strong>Kiki Nariyatul R.</strong><small>Sekretaris I</small>
-            <a href="https://www.facebook.com/Kiki.Nariyatul.912">Facebook</a> ·
-            <a href="https://instagram.com/k.kiki__">Instagram</a>
+            <a href="https://www.facebook.com/Kiki.Nariyatul.912" aria-label="Facebook Kiki Nariyatul"
+              >Facebook</a
+            >
+            ·
+            <a href="https://instagram.com/k.kiki__" aria-label="Instagram Kiki Nariyatul">Instagram</a>
           </div>
           <div>
-            <img loading="lazy" src="assets/album/team-4.webp" alt="" />
+            <img loading="lazy" src="assets/portraits/halimatus.webp" alt="" />
             <strong>Halimatus Sa'diyah</strong><small>Sekretaris II</small>
-            <a href="https://www.facebook.com/profile.php?id=100022564382021">Facebook</a> ·
-            <a href="https://instagram.com/sdiiyaaa">Instagram</a>
+            <a
+              href="https://www.facebook.com/profile.php?id=100022564382021"
+              aria-label="Facebook Halimatus Sa'diyah"
+              >Facebook</a
+            >
+            ·
+            <a href="https://instagram.com/sdiiyaaa" aria-label="Instagram Halimatus Sa'diyah"
+              >Instagram</a
+            >
           </div>
         </div>
       </section>

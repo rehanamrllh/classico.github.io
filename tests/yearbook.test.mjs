@@ -3,6 +3,35 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 
 const page = readFileSync("index.html", "utf8");
+const site = "https://rehanamrllh.github.io/classico.github.io/";
+test("sharing metadata points to the Pages project and a local JPEG", () => {
+  assert.ok(page.includes(`rel="canonical" href="${site}"`));
+  assert.ok(page.includes(`property="og:url" content="${site}"`));
+  const image = page.match(/property="og:image"\s+content="([^"]+)"/)?.[1];
+  assert.ok(image?.startsWith(site) && existsSync(image.slice(site.length)));
+  assert.ok(page.includes('name="twitter:card" content="summary_large_image"'));
+});
+test("old bookmarks and the nested 404 route lead back to the yearbook", () => {
+  for (const [file, target] of Object.entries({
+    "inner-page.html": "about",
+    "photos-details.html": "photos",
+    "schedule-page.html": "hero",
+  })) {
+    const html = readFileSync(file, "utf8");
+    assert.ok(html.includes(`href="index.html#${target}"`) && page.includes(`id="${target}"`));
+    assert.ok(html.includes('content="noindex"'));
+  }
+  const missing = readFileSync("404.html", "utf8");
+  assert.ok(missing.includes(`href="${new URL(site).pathname}"`));
+});
+test("page landmarks are named and repeated profile links identify the person", () => {
+  assert.equal(page.match(/<section\b[^>]*aria-labelledby=/g)?.length, 4);
+  assert.equal(page.match(/aria-label="(?:Instagram|Facebook) [^"]+"/g)?.length, 9);
+  const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const [, id] of page.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g))
+    assert.ok(ids.includes(id), id);
+});
 test("gallery announces results and each preview has a full-size asset", () => {
   assert.match(page, /id="results" role="status"/);
   const thumbs = [...page.matchAll(/src="(assets\/album\/thumb-[^"]+)"/g)];
