@@ -482,7 +482,7 @@ html:has(dialog[open]) {
 }
 dialog {
   color: white;
-  background: transparent;
+  background: #051a28;
   border: none;
   padding: 0;
   width: min(92vw, 56rem, (100dvh - 9rem) * 1.3333);
@@ -493,7 +493,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #051a28f5;
+  background: #051a28;
 }
 .tools,
 .controls {
@@ -976,9 +976,6 @@ footer div:not(.credits) > a {
   header {
     backdrop-filter: none;
     background: var(--blue);
-  }
-  dialog::backdrop {
-    background: #051a28;
   }
   button,
   .primary {
