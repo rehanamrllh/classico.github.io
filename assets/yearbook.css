@@ -841,7 +841,33 @@ footer div:not(.credits) > a {
     grid-template-columns: 1fr;
   }
 }
+/* Both prints settle together. Keep hover and press on the inner figure. */
+.print {
+  transition: opacity 160ms var(--ease);
+}
+@starting-style {
+  .print {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .print {
+    transition:
+      opacity 250ms var(--ease),
+      transform 250ms var(--ease);
+  }
+  .friends-print {
+    transition-duration: 200ms;
+    transition-delay: 50ms;
+  }
+  @starting-style {
+    .field {
+      transform: translateY(calc(var(--offset) + 10px)) rotate(calc(var(--tilt) + 3deg));
+    }
+    .friends-print {
+      transform: translateY(calc(var(--offset) + 6px)) rotate(calc(var(--tilt) - 2deg));
+    }
+  }
   html:not(.keyboard) :is(button, .primary, .photo img, .social, figure) {
     transition: transform 160ms var(--ease);
   }
@@ -879,6 +905,31 @@ footer div:not(.credits) > a {
     }
     .photo:hover img {
       transform: translateY(-3px);
+    }
+  }
+}
+.print:focus-visible {
+  transition: none;
+}
+
+/* Unsupported browsers keep the native disclosure behavior. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      height: 0;
+      opacity: 0;
+    }
+    html:not(.keyboard) details::details-content {
+      transition:
+        height 200ms var(--ease),
+        opacity 200ms var(--ease),
+        content-visibility 200ms allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
     }
   }
 }

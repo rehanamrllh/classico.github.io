@@ -55,9 +55,11 @@ const photos = [...gallery.querySelectorAll(".photo")];
 const filters = $(".filters");
 const buttons = [...filters.querySelectorAll("button")];
 let visible = photos;
+const fades = new Map();
 filters.hidden = false;
 buttons.forEach((button, slot) => {
-  button.onclick = () => {
+  button.onclick = (event) => {
+    if (button.ariaPressed === "true") return;
     const grade = button.dataset.filter;
     buttons.forEach((item) => (item.ariaPressed = String(item === button)));
     filters.style.setProperty("--selection", `${slot * 100}%`);
@@ -65,6 +67,19 @@ buttons.forEach((button, slot) => {
     visible = photos.filter((photo) => !photo.hidden);
     gallery.dataset.count = visible.length;
     $("#results").textContent = `${visible.length} foto`;
+    // Keep captions at full contrast and reuse in-flight fades on rapid changes.
+    for (const [photo, fade] of fades) {
+      if (photo.hidden || !event.detail) fade.cancel();
+      if (fade.playState !== "running") fades.delete(photo);
+    }
+    if (event.detail) {
+      const easing = getComputedStyle(root).getPropertyValue("--ease").trim();
+      for (const photo of visible) {
+        if (fades.has(photo)) continue;
+        const image = photo.querySelector("img");
+        fades.set(photo, image.animate([{ opacity: 0.75 }, { opacity: 1 }], { duration: 160, easing }));
+      }
+    }
     updateLocation();
   };
 });
