@@ -4,6 +4,16 @@ import { readFileSync, existsSync } from "node:fs";
 
 const page = readFileSync("index.html", "utf8");
 const site = "https://rehanamrllh.github.io/classico.github.io/";
+test("both cover prints open a memory in the album, with an original link offline", () => {
+  const prints = [...page.matchAll(/class="print [^"]+"\s+href="([^"]+)"/g)];
+  assert.equal(new Set(prints.map((match) => match[1])).size, 2);
+  for (const [, url] of prints) assert.ok(page.split('class="gallery"')[1].includes(`href="${url}"`));
+});
+test("viewer keeps the current image accessible and adjacent frames decorative", () => {
+  assert.match(page, /class="reel"/);
+  assert.equal(page.match(/<img[^>]+aria-hidden="true"/g)?.length, 2);
+  assert.match(page, /id="full"[^>]*draggable="false"/);
+});
 test("sharing metadata points to the Pages project and a local JPEG", () => {
   assert.ok(page.includes(`rel="canonical" href="${site}"`));
   assert.ok(page.includes(`property="og:url" content="${site}"`));
@@ -34,7 +44,7 @@ test("page landmarks are named and repeated profile links identify the person", 
 });
 test("gallery announces results and each preview has a full-size asset", () => {
   assert.match(page, /id="results" role="status"/);
-  const thumbs = [...page.matchAll(/src="(assets\/album\/thumb-[^"]+)"/g)];
+  const thumbs = [...page.split('class="gallery"')[1].matchAll(/src="(assets\/album\/thumb-[^"]+)"/g)];
   assert.equal(thumbs.length, 10);
   for (const [, thumb] of thumbs) {
     assert.ok(existsSync(thumb.replace("/thumb-", "/")), thumb);
@@ -68,7 +78,7 @@ test("local links, images and navigation resolve", () => {
 });
 test("ten distinct photos, lazy thumbnails and four filters", () => {
   const photos = [...page.matchAll(/href="(assets\/img\/photos\/[^"]+)"/g)];
-  assert.equal(photos.length, 10);
+  assert.equal(page.match(/class="photo"/g)?.length, 10);
   assert.equal(new Set(photos.map((m) => m[1])).size, 10);
   assert.equal(page.match(/data-filter=/g)?.length, 4);
   assert.equal(page.match(/<img[^>]*loading="lazy"[^>]*thumb-/g)?.length, 10);
