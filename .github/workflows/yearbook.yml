@@ -1,0 +1,38 @@
+name: Yearbook
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Check markup, links and assets
+        run: |
+          node --check assets/yearbook.js
+          node --test
+      - name: Install browser checks
+        working-directory: .github/qa
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Test album navigation and accessibility
+        run: |
+          python3 -m http.server 8730 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:8730/ > /dev/null
+          for browser in chromium firefox webkit; do
+            node .github/qa/browser.mjs "$browser"
+          done

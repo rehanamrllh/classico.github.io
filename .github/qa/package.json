@@ -1,0 +1,8 @@
+{
+  "name": "classico-browser-checks",
+  "private": true,
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.66.1"
+  }
+}
