@@ -333,8 +333,14 @@ h1 {
     left: 50%;
     transform: translateX(-50%);
   }
-  .sky .orbit-end {
-    transform: translate(-60px, 12px);
+}
+@media (min-width: 180rem) {
+  .orbit-left {
+    translate: 48px 0;
+  }
+  .orbit-right,
+  .orbit-bottom {
+    translate: -48px 0;
   }
 }
 figure {
@@ -774,6 +780,15 @@ footer div:not(.credits) > a {
   .sky {
     top: 44%;
     height: 52%;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .stardust {
+    display: none;
+  }
+  .orbit-right {
+    translate: 0 -42px;
   }
   .print {
     grid-row: 2;
