@@ -316,6 +316,27 @@ h1 {
   --tilt: 9deg;
   --offset: -3%;
 }
+/* Let the cover span wide displays while keeping the photos inside the jacket. */
+@media (min-width: 98rem) {
+  .spread {
+    max-width: 184rem;
+    grid-template-columns: 1fr min(46%, 54rem) 1fr;
+  }
+  .print {
+    width: clamp(21.7rem, 21vw, 29rem);
+  }
+  h1 {
+    font-size: clamp(11rem, 10vw, 13rem);
+  }
+  .sky {
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .sky .orbit-end {
+    transform: translate(-60px, 12px);
+  }
+}
 figure {
   background: #fffdf6;
   padding: 4.4% 4.4% 0;
